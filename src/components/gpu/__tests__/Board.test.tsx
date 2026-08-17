@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest'
 import { h100Spec } from '@/lib/definitions/h100-sxm5'
 import { b200Spec } from '@/lib/definitions/b200-sxm'
 import { blackwellSpec } from '@/lib/definitions/blackwell-gb200'
-import { rubinSpec } from '@/lib/definitions/rubin-r100'
-import { rubinUltraSpec } from '@/lib/definitions/rubin-ultra-nvl576'
+import { gb300Spec } from '@/lib/definitions/gb300-blackwell-ultra'
+import { veraRubinSpec } from '@/lib/definitions/vera-rubin-vr200'
 import { validateSpec } from '@/lib/definitions/types'
 import { useViewerStore } from '@/store/useViewerStore'
 
@@ -23,16 +23,18 @@ describe('Board procedural guarantee', ()=>{
     expect(blackwellSpec.packageSize[0]).toBeLessThan(blackwellSpec.boardSize[0])
     expect(blackwellSpec.dieTileColumns*blackwellSpec.dieTileRows).toBe(192)
   })
-  it('Rubin forward larger 252 tiles procedural', ()=>{
-    expect(rubinSpec.boardSize[0]).toBe(9.6)
-    expect(rubinSpec.packageSize[0]).toBeLessThan(rubinSpec.boardSize[0])
-    expect(rubinSpec.dieTileColumns*rubinSpec.dieTileRows).toBe(252)
-    const errs = validateSpec(rubinSpec)
+  it('GB300 illustrative package fits and uses official 288GB memory', ()=>{
+    expect(gb300Spec.packageSize[0]).toBeLessThan(gb300Spec.boardSize[0])
+    expect(gb300Spec.hbm.totalGB).toBe(288)
+    const errs = validateSpec(gb300Spec)
     expect(errs).toEqual([])
   })
-  it('Rubin Ultra 320 tiles', ()=>{
-    expect(rubinUltraSpec.dieTileColumns*rubinUltraSpec.dieTileRows).toBe(320)
-    expect(rubinUltraSpec.boardSize[0]).toBe(10.2)
+  it('Vera Rubin keeps unpublished physical fields blank', ()=>{
+    expect(veraRubinSpec.boardSize[0]).toBe(9.6)
+    expect(veraRubinSpec.packageSize[0]).toBeLessThan(veraRubinSpec.boardSize[0])
+    expect(veraRubinSpec.smCount).toBe(224)
+    expect(veraRubinSpec.gpcCount).toBeUndefined()
+    expect(veraRubinSpec.tdpW).toBeUndefined()
   })
 })
 

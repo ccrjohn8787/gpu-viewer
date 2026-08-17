@@ -22,7 +22,7 @@ function RackStatsShell({ title, accent, children }: { title:string, accent:stri
 export function NVL72Rack({ specId, workloadActiveIds, selected }: { specId?:string, workloadActiveIds?:string[], selected?:string }){
   // @ts-ignore rack safe may be null
   const rack: any = getRackSafe(specId ?? 'blackwell-gb200') as any ?? getRackSafe('blackwell-gb200') as any
-  const isRubin = specId==='rubin-r100'
+  const isRubin = specId==='vera-rubin-vr200'
   const gpuColor = isRubin ? '#8fe8ff' : palette.package
   const dim = !!workloadActiveIds?.length
   const trayCount = rack?.trayCount ?? 18
@@ -78,8 +78,8 @@ export function NVL72Rack({ specId, workloadActiveIds, selected }: { specId?:str
         )
       })}
       
-      {/* 9 separate NVLink switch trays – per official DGX GB200 hardware */}
-      {Array.from({length:9}).map((_,swIdx)=>{
+      {/* Switch-tray count follows the selected rack specification. */}
+      {Array.from({length:rack?.switchTrayCount ?? 9}).map((_,swIdx)=>{
         const y = 6.4 + swIdx*0.32
         return (
           <group key={`sw-${swIdx}`} position={[1.0,y,0] as any} userData={{ testId: `nvswitch-tray-${swIdx}` }}>
@@ -96,8 +96,8 @@ export function NVL72Rack({ specId, workloadActiveIds, selected }: { specId?:str
           </group>
         )
       })}
-      {/* Power shelves – 8 per DGX GB200 spec */}
-      {Array.from({length:8}).map((_,ps)=>(
+      {/* Power-shelf count is official for GB300; other rack visuals are illustrative. */}
+      {Array.from({length:rack?.powerShelfCount ?? 8}).map((_,ps)=>(
         <group key={`ps-${ps}`} position={[0,-0.8-ps*0.25,0] as any} userData={{ testId: `power-shelf-${ps}` }}>
           <group userData={{ testId: `power-shelf-mesh-${ps}` }}><mesh userData={{ testId: `ps-mesh-${ps}` }}><boxGeometry args={[4.6,0.12,2.4] as any} /><meshStandardMaterial color="#62451f" emissive="#ffb11a" emissiveIntensity={0.12} /></mesh></group>
         </group>
@@ -117,7 +117,8 @@ export function RackStats({ specId }: { specId?:string }){
   const superchip: any = getSuperchipSafe(specId==='blackwell-gb200'?'blackwell-gb200': specId ?? 'blackwell-gb200') as any
   const spec = getSpecSafe(specId ?? 'blackwell-gb200')
   const isGB200 = specId==='blackwell-gb200'
-  const isRubin = specId==='rubin-r100'
+  const isGB300 = specId==='gb300-blackwell-ultra'
+  const isRubin = specId==='vera-rubin-vr200'
 
   if(isGB200){
     const cpusPer = superchip?.cpu?.count ?? superchip?.cpusPerSuperchip ?? 1
@@ -133,11 +134,21 @@ export function RackStats({ specId }: { specId?:string }){
       </RackStatsShell>
     )
   }
+  if(isGB300){
+    return (
+      <RackStatsShell title="GB300 NVL72 — 72 B300 GPUs · 36 Grace CPUs · 130TB/s NVLink 5" accent="#7fee64">
+        <div>Per GPU: 288GB HBM3E · 8TB/s memory bandwidth (derived from rack total) · 1.8TB/s NVLink 5 · 9 PFLOPS FP8 training (derived from DGX B300)</div>
+        <div>Rack: 20.7TB raw GPU memory (NVIDIA rounds to 20TB) · 576TB/s aggregate memory bandwidth · 18 compute trays + 9 NVSwitch trays + 8×33kW power shelves · up to 142kW</div>
+        <div className="text-white/45">Transistor count, SM/GPC counts, and per-GPU TDP are not publicly specified.</div>
+      </RackStatsShell>
+    )
+  }
   if(isRubin){
     return (
-      <RackStatsShell title="Vera Rubin NVL72 — 72 Rubin GPUs · 36 Vera CPUs · 260TB/s NVLink 6 domain" accent="#8fe8ff">
-        <div>BW: 22TB/s HBM4 · NVLink6 3.6TB/s per GPU (7.2TB/s per superchip) · C2C 1.8TB/s · {spec?.fp8_TFLOPS ? `${spec.fp8_TFLOPS} PFLOPS FP8 dense` : '17.5 PFLOPS FP8 dense'} official preliminary July 2026 336B xtors 224 SMs – subject to change per NVIDIA <a href="https://www.nvidia.com/en-gb/data-center/vera-rubin-nvl72/" className="underline text-[#8fe8ff]">Vera Rubin specs↗</a></div>
-        <div>Tray: 2 Vera +4 Rubin – Rack: 18×1RU compute trays + 9 NVLink Switch trays (260TB/s domain)</div>
+      <RackStatsShell title="VR200 · Vera Rubin NVL72 — 72 Rubin GPUs · 36 Vera CPUs · 260TB/s NVLink 6" accent="#8fe8ff">
+        <div>Per GPU: 288GB HBM4 · 22TB/s · 3.6TB/s NVLink 6 · 17.5 PFLOPS dense FP8/FP6 training · 336B transistors · 224 SMs</div>
+        <div>Rack: 20.7TB HBM4 · 1,580TB/s aggregate memory bandwidth · 260TB/s NVLink domain · 3,168 Vera CPU cores</div>
+        <div className="text-white/45">Official NVIDIA name: Rubin GPU / Vera Rubin NVL72. “VR200” is the viewer alias. Values are preliminary and subject to change. <a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/" className="underline text-[#8fe8ff]">Source↗</a></div>
       </RackStatsShell>
     )
   }

@@ -24,8 +24,7 @@ export function MiniBoard({ spec, highlight, overlay }: { spec: GPUSpec, highlig
           ))}
         </div>
       </div>
-      <div className="flex flex-wrap gap-1 text-[12px] font-mono text-white/40 leading-[1.15]">Board {spec.boardSize[0]}×{spec.boardSize[2]}mm render · Pack {spec.packageSize[0]}×{spec.packageSize[2]} · {spec.dualDie?'dual-die CoWoS-L interposer':'single reticle · 80B Hopper wall'} · GPC {spec.gpcCount ?? '?'} SM {spec.smCount ?? tiles}</div>
-      {spec.speculative && <div className="text-[12px] font-mono text-amber-200/80 border border-amber-500/20 rounded px-1 py-0.5 bg-amber-900/10">Speculative Concept – NOT in primary 2023-2026 evolution – 2028 class vision 576GB 1PB/s class</div>}
+      <div className="flex flex-wrap gap-1 text-[12px] font-mono text-white/40 leading-[1.15]">Board {spec.boardSize[0]}×{spec.boardSize[2]} scene units · Pack {spec.packageSize[0]}×{spec.packageSize[2]} · {spec.dualDie?'dual-die package':'single-die package'} · GPC {spec.gpcCount ?? 'unpublished'} · SM {spec.smCount ?? 'unpublished'} · render grid {tiles} illustrative</div>
       <div className="text-[12px] font-mono text-[#7fee64]/30">*Conceptual count-based layout — not a physical die floorplan. Placement illustrative, counts driven by spec.</div>
       {overlay && highlight && highlight.length>0 && (
         <div className="absolute inset-0 flex items-center justify-center bg-[#7fee6412] border border-[#7fee64]/30 text-[12px] text-[#7fee64] font-mono rounded pointer-events-none">active {highlight.join(',')}</div>

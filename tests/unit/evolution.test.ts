@@ -5,11 +5,11 @@ import { YEAR_META } from '@/lib/definitions/meta'
 import { generationDeltas } from '@/components/comparison/DiffHighlight'
 
 describe('Evolution sorting and forward progress', ()=>{
-  it('specs sorted by year 2023->2028', ()=>{
+  it('specs sorted by year 2023->2026', ()=>{
     const sorted = specsSortedByYear()
-    // first must be h100 2023, last ultra 2027
+    // first is H100; final generation is Vera Rubin.
     expect(sorted[0]).toBe('h100-sxm5')
-    expect(sorted[sorted.length-1]).toBe('rubin-ultra-nvl576')
+    expect(sorted[sorted.length-1]).toBe('vera-rubin-vr200')
     const years = sorted.map(id=> YEAR_META[id].year)
     // strictly non-decreasing
     for(let i=1;i<years.length;i++) expect(years[i]).toBeGreaterThanOrEqual(years[i-1])
@@ -20,19 +20,19 @@ describe('Evolution sorting and forward progress', ()=>{
     expect(sel.length).toBe(3)
     expect(sel.includes('h100-sxm5')).toBe(true)
   })
-  it('generation deltas tiles increasing (non-negative) mem non-decreasing', ()=>{
+  it('generation deltas retain non-decreasing published memory', ()=>{
     const deltas = generationDeltas()
     // @ts-ignore
     for(const d of deltas){
       if(!d) continue
-      expect(d.tilesDelta).toBeGreaterThanOrEqual(0)
-      expect(d.memUp).toBe(true) // spec totalGB non-decreasing 80->192->192->288->576
+      expect(Number.isFinite(d.tilesDelta)).toBe(true) // render grids are illustrative, not a physical trend
+      expect(d.memUp).toBe(true) // 80->192->192->288->288GB
       expect(d.bwUp).toBe(true)
     }
     expect(deltas.length).toBe(4) // 5 GPUs 4 edges
   })
   it('bandwidth trend increasing envelope', ()=>{
-    const order = ['h100-sxm5','b200-sxm','blackwell-gb200','rubin-r100','rubin-ultra-nvl576']
+    const order = ['h100-sxm5','b200-sxm','blackwell-gb200','gb300-blackwell-ultra','vera-rubin-vr200']
     const bws = order.map(id=> {
       const m = YEAR_META[id]
       // parse numeric approx TB/s: take first number in bw string
@@ -43,16 +43,15 @@ describe('Evolution sorting and forward progress', ()=>{
       expect(bws[i]).toBeGreaterThanOrEqual(bws[i-1])
     }
   })
-  it('tiles counts 108->140->192->252->320 monotonic', ()=>{
-    const order = ['h100-sxm5','b200-sxm','blackwell-gb200','rubin-r100','rubin-ultra-nvl576']
+  it('render grids are present but not treated as sourced die topology', ()=>{
+    const order = ['h100-sxm5','b200-sxm','blackwell-gb200','gb300-blackwell-ultra','vera-rubin-vr200']
     const tiles = order.map(id=> specs[id].dieTileColumns*specs[id].dieTileRows)
-    expect(tiles).toEqual([108,140,192,252,320])
-    for(let i=1;i<tiles.length;i++) expect(tiles[i]).toBeGreaterThan(tiles[i-1])
+    expect(tiles).toEqual([108,140,192,160,224])
   })
   it('HBM totalGB envelope monotonic non-decreasing', ()=>{
-    const order = ['h100-sxm5','b200-sxm','blackwell-gb200','rubin-r100','rubin-ultra-nvl576']
+    const order = ['h100-sxm5','b200-sxm','blackwell-gb200','gb300-blackwell-ultra','vera-rubin-vr200']
     const gbs = order.map(id=> specs[id].hbm.totalGB)
-    expect(gbs).toEqual([80,192,192,288,576])
+    expect(gbs).toEqual([80,192,192,288,288])
     for(let i=1;i<gbs.length;i++) expect(gbs[i]).toBeGreaterThanOrEqual(gbs[i-1])
   })
 })

@@ -5,10 +5,8 @@ const primary = [
   { id:'h100-sxm5', label:'H100 SXM5' },
   { id:'b200-sxm', label:'B200 SXM' },
   { id:'blackwell-gb200', label:'GB200 NVL72' },
-  { id:'rubin-r100', label:'Rubin R100' },
-]
-const concepts = [
-  { id:'rubin-ultra-nvl576', label:'Rubin Ultra NVL576', badge:'speculative' },
+  { id:'gb300-blackwell-ultra', label:'GB300 NVL72' },
+  { id:'vera-rubin-vr200', label:'VR200 · Vera Rubin' },
 ]
 const tools = [
   { id:'compare', label:'Compare', href:'/gpu/compare' },
@@ -18,9 +16,8 @@ export function GPUSelector(){
   const pathname = usePathname() || ''
   return (
     <div className="flex flex-col gap-1 p-1 border-b border-[#7fee64]/10 bg-[#090f0a] text-[11px] font-mono" data-testid="gpu-selector">
-      {/* Production */}
       <div className="flex flex-wrap items-center gap-1">
-        <span className="text-[10px] text-white/40 uppercase tracking-widest mr-1">Production</span>
+        <span className="text-[10px] text-white/40 uppercase tracking-widest mr-1">GPU generations</span>
         {primary.map(it=>{
           const href = `/gpu/${it.id}`
           const active = pathname.includes(it.id)
@@ -32,20 +29,8 @@ export function GPUSelector(){
           )
         })}
       </div>
-      {/* Concepts – separate section */}
       <div className="flex flex-wrap items-center gap-1">
-        <span className="text-[10px] text-amber-300/60 uppercase tracking-widest mr-1">Concepts</span>
-        {concepts.map(it=>{
-          const href = `/gpu/${it.id}`
-          const active = pathname.includes(it.id)
-          return (
-            <Link key={it.id} href={href} data-testid={`pill-${it.id}`} data-speculative="true" data-active={active}
-              className={`px-2 py-0.5 rounded border border-dashed transition ${active ? 'bg-amber-200 text-black border-amber-200' : 'border-amber-300/30 text-amber-200/70 hover:text-amber-100 hover:border-amber-200/50'}`}>
-              {it.label} <span className="text-[9px] ml-1 opacity-70">[{it.badge}]</span>
-            </Link>
-          )
-        })}
-        <span className="text-[10px] text-white/30 ml-2">Compare/Evolution:</span>
+        <span className="text-[10px] text-white/30 mr-1">Explore:</span>
         {tools.map(it=>{
           const active = pathname===it.href
           return (

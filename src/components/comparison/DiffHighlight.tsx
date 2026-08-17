@@ -2,7 +2,7 @@
 import { specs } from '@/lib/definitions'
 import { YEAR_META } from '@/lib/definitions/meta'
 
-const ORDER = ['h100-sxm5','b200-sxm','blackwell-gb200','rubin-r100','rubin-ultra-nvl576']
+const ORDER = ['h100-sxm5','b200-sxm','blackwell-gb200','gb300-blackwell-ultra','vera-rubin-vr200']
 
 export function DiffHighlight({ from = 'h100-sxm5', to = 'b200-sxm' }:{ from?:string, to?:string }){
   const a = specs[from]; const b = specs[to]
@@ -23,15 +23,15 @@ export function DiffHighlight({ from = 'h100-sxm5', to = 'b200-sxm' }:{ from?:st
       </div>
       <div className="mt-2 text-[12px] text-[#7fee64]/70 leading-[1.3]">
         <span className="text-white/60">Tension:</span> {from==='h100-sxm5' && to==='b200-sxm' ? 'Single reticle hits yield limits – dual-die interposer enables larger die but complicates NVLink topology; visual scale clarifies generational leaps.' : ''}
-        {from==='b200-sxm' && to==='blackwell-gb200' ? 'Dual-reticle coherence doubles dies on interposer, Grace CPU 72c Neoverse V2 adds 900GB/s C2C, rack NVL72 130TB/s domain scaling but needs 18 compute trays × 4 GPUs +2 Grace + NVSwitch – rack only for GB200 NVL72 / Vera Rubin NVL72 official.' : ''}
-        {from==='blackwell-gb200' && to==='rubin-r100' ? 'HBM4 36GB stacks 288GB total 22TB/s BW, NVLink 6 1.8→3.6TB/s per GPU doubling, tile count 252 reflects denser SMs (224 SMs) for FP4 generation – official July 2026 336B transistors 17.5 PFLOPS dense FP8/FP6 corrected from 4 mislabel.' : ''}
-        {from==='rubin-r100' && to==='rubin-ultra-nvl576' ? 'Rack-scale multiplication: NVL144→576 moves memory pooling beyond single rack, HBM4e 48GB stacks 576GB module – speculative concept vision separate from Vera Rubin NVL72 official 72 GPUs, flagged [speculative] badge.' : ''}
-        {(!['h100-sxm5','b200-sxm','blackwell-gb200','rubin-r100'].includes(from) || !['h100-sxm5','b200-sxm','blackwell-gb200','rubin-r100','rubin-ultra-nvl576'].includes(to)) ? 'Evolution driver: architecture scaling driven by memory capacity vs power – envelope numbers teaching.' : ''}
+        {from==='b200-sxm' && to==='blackwell-gb200' ? 'Dual-reticle coherence links two GPU dies, while the Grace CPU adds 900GB/s C2C and GB200 NVL72 scales to a 130TB/s NVLink domain across 18 compute trays.' : ''}
+        {from==='blackwell-gb200' && to==='gb300-blackwell-ultra' ? 'Blackwell Ultra increases HBM3E capacity from 192GB to 288GB per GPU while the NVL72 rack retains 72 GPUs and a 130TB/s NVLink 5 domain. Unpublished per-GPU TDP, transistor, GPC, and SM counts remain blank.' : ''}
+        {from==='gb300-blackwell-ultra' && to==='vera-rubin-vr200' ? 'Vera Rubin moves to HBM4 at 288GB and 22TB/s per GPU, doubles per-GPU NVLink bandwidth to 3.6TB/s, and expands the NVL72 scale-up domain to 260TB/s. NVIDIA labels these Rubin values preliminary.' : ''}
+        {(!ORDER.includes(from) || !ORDER.includes(to)) ? 'Evolution driver: architecture scaling is increasingly shaped by memory capacity, memory bandwidth, and rack-scale interconnect.' : ''}
       </div>
       <div className="mt-1 flex flex-wrap gap-2 text-[12px] text-[#0ec7ff]/70">
         <span>BW: {ma?.bw} → {mb?.bw}</span><span className="mx-1 text-white/20">·</span>
         <span>NVLink: {ma?.nvlink} → {mb?.nvlink}</span><span className="mx-1 text-white/20">·</span>
-        <span>FP8: {ma?.fp8} → {mb?.fp8} (Rubin 17.5 corrected)</span>
+        <span>FP8: {ma?.fp8} → {mb?.fp8}</span>
         <a href={mb?.sourceUrl} target="_blank" rel="noreferrer" className="ml-auto underline text-[#7fee64]/80 pointer-events-auto z-10 relative">src↗ {mb?.asOf} {mb?.provenanceStatus}</a>
       </div>
     </div>

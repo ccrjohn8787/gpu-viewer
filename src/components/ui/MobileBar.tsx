@@ -16,7 +16,8 @@ export function MobileBar(){
       if(id){
         if(only.includes(id)) return true
         if(id.includes('gb200') && only.includes('blackwell-gb200')) return true
-        if(id.includes('rubin') && only.some((o:string)=>o.includes('rubin'))) return true
+        if(id.includes('gb300') && only.includes('gb300-blackwell-ultra')) return true
+        if(id.includes('rubin') && only.includes('vera-rubin-vr200')) return true
         // if not matched, filter out specialized
         if(only.some(o=>o.includes('grace')||o.includes('vera')||o.includes('rubin')||o.includes('blackwell'))) return false
       }

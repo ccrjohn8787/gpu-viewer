@@ -191,7 +191,7 @@ export function SceneViewport({ children, onCreated, isRack, fallbackLabel = 'GP
       <div data-testid="architecture-exploded-sr" className="sr-only" style={{display: view==='architecture'?'block':'none'}}>{view==='architecture'?'arch':''}</div>
       <div data-testid="system-view-sr" className="sr-only" style={{display: view==='system'?'block':'none'}}>{view==='system'?'sys':''}</div>
       <div data-testid="exterior-group-sr" className="sr-only" style={{display: view==='exterior'?'block':'none'}}>ext</div>
-      {(gpuId==='blackwell-gb200' || gpuId==='rubin-r100') && rackView && view==='system' && <div data-testid="rack-nvl72-sr" className="sr-only">rack</div>}
+      {(['blackwell-gb200','gb300-blackwell-ultra','vera-rubin-vr200'].includes(gpuId)) && rackView && view==='system' && <div data-testid="rack-nvl72-sr" className="sr-only">rack</div>}
       {failed ? <WebGLFallback label={fallbackLabel} /> : (
         <FiberCanvas
           frameloop={reducedMotion ? 'demand' : 'always'}

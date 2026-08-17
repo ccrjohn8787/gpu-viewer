@@ -64,10 +64,10 @@ test.describe('Desktop Visual baselines – honest screenshots', () => {
     await expect(page.getByTestId('scene-canvas')).toHaveScreenshot('desktop-rack-gb200.png', { maxDiffPixels: 900, threshold: 0.25 })
   })
 
-  test('desktop Rubin R100 224 SM 288GB HBM4 22TB/s arch driven', async ({ page }, testInfo) => {
+  test('desktop VR200 Vera Rubin 224 SM 288GB HBM4 22TB/s arch driven', async ({ page }, testInfo) => {
     if (testInfo.project.name !== 'desktop') test.skip(true, 'desktop only')
     const errors = await collectPageErrors(page)
-    await page.goto('/gpu/rubin-r100?view=architecture')
+    await page.goto('/gpu/vera-rubin-vr200?view=architecture')
     await expect(page.getByTestId('stage-status')).toBeVisible({ timeout: 15000 })
     await page.waitForTimeout(1000)
     expect(errors).toEqual([])

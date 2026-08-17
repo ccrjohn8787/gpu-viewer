@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { specs } from '@/lib/definitions'
 import { YEAR_META } from '@/lib/definitions/meta'
 
-const ORDER = ['h100-sxm5','b200-sxm','blackwell-gb200','rubin-r100','rubin-ultra-nvl576']
+const ORDER = ['h100-sxm5','b200-sxm','blackwell-gb200','gb300-blackwell-ultra','vera-rubin-vr200']
 
 export function EvolutionTimeline({ onSelect }:{ onSelect?:(id:string)=>void }){
   const [active, setActive] = useState<string>('b200-sxm')
@@ -19,12 +19,11 @@ export function EvolutionTimeline({ onSelect }:{ onSelect?:(id:string)=>void }){
               const meta = YEAR_META[id]
               if(!spec) return null
               const isActive = active===id
-              const isSpeculative = meta?.provenanceStatus==='speculative'
               return (
                 <button key={id} onClick={()=>{setActive(id); onSelect?.(id)}}
-                  className={`text-left p-3 rounded border transition-all min-w-0 ${isActive ? 'border-[#7fee64] bg-[#7fee64]/15 scale-[1.02]' : isSpeculative? 'border-amber-500/30 bg-amber-900/10 hover:border-amber-400/60' : 'border-[#7fee64]/20 bg-[#0d180a]/60 hover:border-[#7fee64]/60'}`}>
+                  className={`text-left p-3 rounded border transition-all min-w-0 ${isActive ? 'border-[#7fee64] bg-[#7fee64]/15 scale-[1.02]' : 'border-[#7fee64]/20 bg-[#0d180a]/60 hover:border-[#7fee64]/60'}`}>
                   <div className={`w-4 h-4 rounded-full border-2 mb-2 ${isActive ? 'bg-[#7fee64] border-[#7fee64] shadow-[0_0_8px_#7fee64]' : 'border-[#7fee64]/40 bg-[#0d180a]'}`} />
-                  <div className="text-[12px] font-mono text-[#7fee64]/70">{meta?.year} {isSpeculative?'(speculative)':''}</div>
+                  <div className="text-[12px] font-mono text-[#7fee64]/70">{meta?.year} · {meta?.provenanceStatus}</div>
                   <div className="text-[13px] font-bold text-[#d8f9d9] leading-[1.15]">{spec.label}</div>
                   <div className="text-[12px] text-[#7fee64]/70 mt-1">{meta?.transistors} • {meta?.tdp}</div>
                   <div className="mt-2 flex items-end gap-[2px]">
@@ -34,7 +33,7 @@ export function EvolutionTimeline({ onSelect }:{ onSelect?:(id:string)=>void }){
                   <div className="mt-1 flex gap-[1px] flex-wrap">
                     {Array.from({length: Math.min(spec.hbm.count,12)}).map((_,i)=><div key={i} className="w-[4px] h-[4px] bg-[#2EE6D6]/60" />)}
                   </div>
-                  <div className="text-[12px] text-[#7fee64]/50 mt-1 font-mono">{spec.dieTileColumns*spec.dieTileRows} tiles {spec.dieTileColumns}×{spec.dieTileRows} – Conceptual count-based layout</div>
+                  <div className="text-[12px] text-[#7fee64]/50 mt-1 font-mono">{spec.dieTileColumns}×{spec.dieTileRows} illustrative render grid · not a die floorplan</div>
                 </button>
               )
             })}

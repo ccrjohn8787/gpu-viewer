@@ -16,15 +16,15 @@ export function ViewToggle(){
     },
     {
       id:'architecture',
-      label:`Arch ${spec?.gpcCount ?? 8} GPCs ${spec?.smCount ? `→${spec.smCount} SMs`:''}`,
+      label:`Arch ${spec?.gpcCount ? `${spec.gpcCount} GPCs` : 'illustrative'} ${spec?.smCount ? `→${spec.smCount} SMs`:''}`,
       short:'ARCH',
-      tip:`Architecture – exploded ${spec?.gpcCount ?? 8} GPCs ${spec?.smCountsPerGpc ? `(${spec.smCountsPerGpc.join('/')})` : `×${spec?.smPerGpc ?? 18} SM avg`} → Tensor/CUDA/TMA driven by spec`
+      tip:`Architecture – ${spec?.gpcCount ? `${spec.gpcCount} GPCs` : 'cluster count unpublished; layout illustrative'} ${spec?.smCountsPerGpc ? `(${spec.smCountsPerGpc.join('/')})` : ''} → Tensor/CUDA/TMA`
     },
     {
       id:'system',
       label:'System → Superchip→Rack',
       short:'SYSTEM',
-      tip:'System – GPU→NVLink→Superchip(1G+2B)→tray→NVL72 rack (only GB200 / Vera Rubin NVL72 official)'
+      tip:'System – GPU→NVLink→Superchip→tray→NVL72 rack for GB200, GB300, and Vera Rubin'
     },
   ]
   return (

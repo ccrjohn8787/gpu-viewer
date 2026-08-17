@@ -19,7 +19,7 @@ export function GPUSpecTable({ selectedIds }:{ selectedIds:string[] }){
             {k:'Year', fn:(s:any)=> s.meta.year + ' (reported)'},
             {k:'Board', fn:(s:any)=> `${s.spec.boardSize[0]}×${s.spec.boardSize[2]} ${s.spec.boardSize[0]>8.8 ? '↑ larger' : ''}`},
             {k:'Package', fn:(s:any)=> `${s.spec.packageSize[0]}×${s.spec.packageSize[2]}`},
-            {k:'Die tiles', fn:(s:any)=> `${s.spec.dieTileColumns}×${s.spec.dieTileRows} = ${s.spec.dieTileColumns*s.spec.dieTileRows} ${s.id==='h100-sxm5'?'baseline':`+${s.spec.dieTileColumns*s.spec.dieTileRows - (specs['h100-sxm5'].dieTileColumns*specs['h100-sxm5'].dieTileRows)}`}`},
+            {k:'Render grid', fn:(s:any)=> `${s.spec.dieTileColumns}×${s.spec.dieTileRows} illustrative`},
             {k:'HBM', fn:(s:any)=> `${s.spec.hbm.count}× ${s.spec.hbm.version} ${s.spec.hbm.gbPerStack}GB = ${s.spec.hbm.totalGB}GB`, highlight:(s:any)=> s.spec.hbm.totalGB},
             {k:'BW', fn:(s:any)=> s.meta.bw},
             {k:'FP8', fn:(s:any)=> s.meta.fp8},
@@ -40,7 +40,7 @@ export function GPUSpecTable({ selectedIds }:{ selectedIds:string[] }){
           ))}
         </tbody>
       </table>
-      <div className="p-2 text-[10px] text-[#7fee64]/40">Numbers public envelope / SemiAnalysis synthesis, labeled reported/envelope. Not exact NDA. Use for teaching evolution.</div>
+      <div className="p-2 text-[10px] text-[#7fee64]/40">Official NVIDIA figures and explicitly labeled arithmetic derivations. Unpublished fields remain blank. Render dimensions are illustrative scene units.</div>
     </div>
   )
 }

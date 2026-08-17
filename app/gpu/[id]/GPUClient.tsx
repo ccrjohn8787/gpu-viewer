@@ -19,8 +19,7 @@ import { RoundedBox, Html } from '@react-three/drei'
 
 // ---------- helpers ----------
 function isRackCapable(specId: string): boolean {
-  // Officially only GB200 NVL72 is official 72-rack product; Vera Rubin NVL72 (R100) also qualifies
-  return specId === 'blackwell-gb200' || specId === 'rubin-r100'
+  return specId === 'blackwell-gb200' || specId === 'gb300-blackwell-ultra' || specId === 'vera-rubin-vr200'
 }
 
 function BoardGroup({ specId, selected, dimOthers, workloadActiveIds, view }: { specId:string, selected:any, dimOthers:boolean, workloadActiveIds:string[], view:any }){
@@ -270,20 +269,20 @@ function SystemView({ specId, rackView, selected, dimOthers, workloadActiveIds }
             </group>
             <group userData={{ testId: 'nvlink-label' }} position={[0,0.22,0] as any}><Html center position={[0,0,0] as any}><div className="text-[12px] font-mono text-[#7fee64] bg-black/50 px-1 rounded">{spec?.nvlinkBW_TBs ? `${spec.nvlinkBW_TBs}TB/s NVLink` : (isH100?'900GB/s':'1.8TB/s per GPU')}</div></Html></group>
           </group>
-          {(specId==='blackwell-gb200' || specId==='h100-sxm5' ? true : false) && (
+          {(isRackCapable_ || specId==='h100-sxm5') && (
             <group position={[0,2,0] as any} userData={{ testId: 'superchip-group' }}>
               <group userData={{ testId: 'superchip-wireframe' }}><mesh userData={{ testId: 'superchip-box' }}><boxGeometry args={[5,0.3,3] as any} /><meshStandardMaterial color="#0a2010" wireframe /></mesh></group>
               <group position={[0,0.25,0] as any} userData={{ testId: 'superchip-label' }}>
                 <Html center position={[0,0,0] as any} style={{pointerEvents:'auto'}}>
                   <div className="text-[12px] font-mono text-white/80 bg-black/60 px-2 py-1 rounded pointer-events-auto">
-                    {specId==='blackwell-gb200' ? 'Superchip: 1 Grace 72c +2 Blackwell (372GB usable) 16TB/s mem 3.6TB/s NVLink 900GB/s C2C — conceptual' : 'H100: NVLink switch scale – 4 GPUs example'}
+                    {specId==='blackwell-gb200' ? 'Superchip: 1 Grace + 2 Blackwell GPUs · 372GB usable · 16TB/s memory · 3.6TB/s NVLink · 900GB/s C2C' : specId==='gb300-blackwell-ultra' ? 'Superchip: 1 Grace + 2 B300 GPUs · 576GB HBM3E · 16TB/s memory (derived) · 3.6TB/s NVLink (derived)' : specId==='vera-rubin-vr200' ? 'Superchip: 1 Vera CPU + 2 Rubin GPUs · 576GB HBM4 · 44TB/s memory · 7.2TB/s NVLink 6 · preliminary' : 'H100: NVLink switch scale – 4 GPUs example'}
                   </div>
                 </Html>
               </group>
             </group>
           )}
           {!isRackCapable_ && rackView && (
-            <group position={[0,2.6,0] as any} userData={{ testId: 'rack-na-group' }}><Html center position={[0,0,0] as any}><div className="text-[12px] font-mono text-amber-200 bg-black/70 px-2 py-1 border border-amber-500/30 rounded">Rack view only for GB200 NVL72 and Vera Rubin NVL72 official – current {specId} has no official rack</div></Html></group>
+            <group position={[0,2.6,0] as any} userData={{ testId: 'rack-na-group' }}><Html center position={[0,0,0] as any}><div className="text-[12px] font-mono text-amber-200 bg-black/70 px-2 py-1 border border-amber-500/30 rounded">Rack view is available for GB200, GB300, and Vera Rubin NVL72.</div></Html></group>
           )}
         </>
       ) : (<NVL72Rack specId={specId} workloadActiveIds={workloadActiveIds} selected={selected} />)}
@@ -353,12 +352,12 @@ export default function GPUClient({ specId }: { specId:string }){
             {canRack ? (
               <button type="button" data-testid="toggle-rack" onClick={()=> useViewerStore.getState().setRackView(!rackView)} className={`ml-auto text-[12px] px-2 py-1 border rounded ${rackView?'bg-[#7fee64] text-black border-[#7fee64]':'border-[#7fee64]/20 text-[#7fee64]/70'}`}>Module|Rack</button>
             ) : (
-              <button type="button" disabled title="Rack only for GB200 NVL72 / Vera Rubin NVL72 official" className="ml-auto text-[12px] px-2 py-1 border rounded border-white/10 text-white/20 cursor-not-allowed">Rack N/A</button>
+              <button type="button" disabled title="Rack view is available for GB200, GB300, and Vera Rubin NVL72" className="ml-auto text-[12px] px-2 py-1 border rounded border-white/10 text-white/20 cursor-not-allowed">Rack N/A</button>
             )}
             <button type="button" data-testid="reset-view" onClick={()=> useViewerStore.getState().reset()} className="text-[12px] px-2 py-1 border border-[#7fee64]/20 rounded text-white/60 hover:text-white">Reset view</button>
             {isArch && (
               <div data-testid="arch-summary" className="basis-full text-[11px] md:text-[12px] font-mono text-white/65 leading-tight pb-0.5">
-                {spec.gpcCount ?? 8} GPCs · {spec.smCount ?? '—'} enabled SMs · per-GPC distribution illustrative · conceptual count-based layout
+                {spec.gpcCount ? `${spec.gpcCount} GPCs` : 'GPC count unpublished'} · {spec.smCount ?? 'SM count unpublished'}{spec.smCount ? ' enabled SMs' : ''} · cluster placement and render grid illustrative
                 {spec.id==='h100-sxm5' ? ' · full GH100 144 / H100 SXM5 132 active' : ''}
               </div>
             )}
@@ -392,7 +391,7 @@ export default function GPUClient({ specId }: { specId:string }){
 
             {!canRack && rackView && isSystem && (
               <div data-testid="rack-na-notice" className="absolute bottom-14 left-2 text-[12px] font-mono text-amber-200 bg-black/70 border border-amber-500/30 px-2 py-1 rounded">
-                Rack mode not applicable to {specId} – official racks: GB200 NVL72 (72 GPUs 36 Grace) / Vera Rubin NVL72 (expected)
+                Rack mode not applicable to {specId}. Available: GB200 NVL72, GB300 NVL72, and Vera Rubin NVL72.
               </div>
             )}
 

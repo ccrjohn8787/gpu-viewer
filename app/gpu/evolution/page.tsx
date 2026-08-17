@@ -8,8 +8,7 @@ import { YEAR_META } from '@/lib/definitions/meta'
 import { specs } from '@/lib/definitions'
 import { GPUSelector } from '@/components/ui/GPUSelector'
 
-const ORDER = ['h100-sxm5','b200-sxm','blackwell-gb200','rubin-r100','rubin-ultra-nvl576'] as const
-const ORDER_PRIMARY = ['h100-sxm5','b200-sxm','blackwell-gb200','rubin-r100'] as const
+const ORDER = ['h100-sxm5','b200-sxm','blackwell-gb200','gb300-blackwell-ultra','vera-rubin-vr200'] as const
 
 export default function EvolutionPage(){
   const [cur, setCur] = useState('b200-sxm' as typeof ORDER[number])
@@ -22,16 +21,16 @@ export default function EvolutionPage(){
         <GPUSelector />
         <div className="border-b border-[#7fee64]/30 bg-[#0d180a] p-3 flex flex-wrap justify-between items-center gap-2 sticky top-0 z-20">
           <Link href="/gpu/compare" className="text-[12px] font-mono text-[#7fee64]/70 border border-[#7fee64]/15 rounded px-2 py-1 bg-black/20">← Compare</Link>
-          <div className="text-[12px] font-mono text-[#d8f9d9] leading-[1.3]">Evolution 2023→2028 · Horizontal timeline · Official vs derived numbers · Separate scales · Bottlenecks highlighted</div>
+          <div className="text-[12px] font-mono text-[#d8f9d9] leading-[1.3]">Evolution 2023→2026 · Official and clearly derived specifications · Bottlenecks highlighted</div>
           <Link href="/gpu/h100-sxm5" className="text-[12px] font-mono text-[#7fee64]/70 border border-[#7fee64]/10 rounded px-2 py-1">GPU Viewer →</Link>
         </div>
 
         <EvolutionTimeline onSelect={(id)=> setCur(id as any)} />
 
         <div className="px-4 py-2 flex flex-wrap gap-2 bg-[#0d180a]/50 border-y border-[#7fee64]/10">
-          <button data-testid="metric-evol-bw" onClick={()=> setMetric('bw')} className={`px-3 py-1 text-[12px] font-mono border rounded ${metric==='bw'?'bg-[#7fee64] text-black border-[#7fee64]':'border-[#7fee64]/20 text-white/60'}`}>BW 0-32TB/s HBM4 288GB 22TB/s separate</button>
-          <button data-testid="metric-evol-power" onClick={()=> setMetric('power')} className={`px-3 py-1 text-[12px] font-mono border rounded ${metric==='power'?'bg-[#2EE6D6] text-black border-[#2EE6D6]':'border-[#2EE6D6]/20 text-white/60'}`}>Power 0-1800W teal vs NVLink lime</button>
-          <button data-testid="metric-evol-nvlink" onClick={()=> setMetric('nvlink')} className={`px-3 py-1 text-[12px] font-mono border rounded ${metric==='nvlink'?'bg-[#7fee64] text-black border-[#7fee64]':'border-[#7fee64]/20 text-white/60'}`}>NVL 0-7.2TB/s</button>
+          <button data-testid="metric-evol-bw" onClick={()=> setMetric('bw')} className={`px-3 py-1 text-[12px] font-mono border rounded ${metric==='bw'?'bg-[#7fee64] text-black border-[#7fee64]':'border-[#7fee64]/20 text-white/60'}`}>Memory bandwidth</button>
+          <button data-testid="metric-evol-power" onClick={()=> setMetric('power')} className={`px-3 py-1 text-[12px] font-mono border rounded ${metric==='power'?'bg-[#2EE6D6] text-black border-[#2EE6D6]':'border-[#2EE6D6]/20 text-white/60'}`}>Published GPU power only</button>
+          <button data-testid="metric-evol-nvlink" onClick={()=> setMetric('nvlink')} className={`px-3 py-1 text-[12px] font-mono border rounded ${metric==='nvlink'?'bg-[#7fee64] text-black border-[#7fee64]':'border-[#7fee64]/20 text-white/60'}`}>NVLink per GPU</button>
         </div>
 
         <div className="px-4 py-2"><MetricChart metric={metric} /></div>
@@ -48,10 +47,10 @@ export default function EvolutionPage(){
               <li>H100 80B single reticle wall – 132 active SMs / 144 full GH100 (12 disabled yield)</li>
               <li>B200 dual-die workaround 140 tiles (14×10) – 8×HBM3e 192GB</li>
               <li>GB200 Superchip 1 Grace 72c +2 Blackwell 208B ea 384 raw 372 usable 16TB/s BW 3.6TB/s NVLink per superchip 900GB/s C2C – NVL72 72 GPUs 130TB/s domain</li>
-              <li>Rubin R100 official July 2026: 336B transistors, 224 SMs, 288GB HBM4, 22TB/s BW, 3.6TB/s NVLink6, 1.8TB/s C2C, 17.5 PFLOPS dense FP8/FP6 training 4 PFLOPS FP16/BF16</li>
-              <li>Ultra 576GB vision – 1PB/s class – speculative concept separate from Vera Rubin NVL72 official (primary = H100,B200,GB200,Rubin)</li>
+              <li>GB300: B300 Blackwell Ultra GPU with 288GB HBM3E, 8TB/s derived per-GPU bandwidth, and 1.8TB/s NVLink 5; NVL72 has 72 GPUs, 36 Grace CPUs, 576TB/s aggregate memory bandwidth, and a 130TB/s NVLink domain</li>
+              <li>VR200 · Vera Rubin: viewer alias for NVIDIA Rubin GPU; preliminary 336B transistors, 224 SMs, 288GB HBM4, 22TB/s, 3.6TB/s NVLink 6, and 17.5 PFLOPS dense FP8/FP6 training</li>
             </ul>
-            <div className="mt-3 p-2 bg-[#000]/40 border border-[#7fee64]/10 rounded text-[11px] text-white/50 leading-[1.3]">Primary sequence {ORDER_PRIMARY.join(' → ')} – Ultra concepts in separate speculative section with badge. Provenance links clickable.</div>
+            <div className="mt-3 p-2 bg-[#000]/40 border border-[#7fee64]/10 rounded text-[11px] text-white/50 leading-[1.3]">Sequence {ORDER.join(' → ')}. Missing chip-level values are shown as unpublished, not estimated. 3D layouts are illustrative.</div>
           </div>
         </div>
       </div>

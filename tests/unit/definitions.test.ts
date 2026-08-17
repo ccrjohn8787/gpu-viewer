@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest'
 import { h100Spec } from '@/lib/definitions/h100-sxm5'
 import { b200Spec } from '@/lib/definitions/b200-sxm'
 import { blackwellSpec } from '@/lib/definitions/blackwell-gb200'
-import { rubinSpec } from '@/lib/definitions/rubin-r100'
-import { rubinUltraSpec } from '@/lib/definitions/rubin-ultra-nvl576'
+import { gb300Spec, gb300RackSpec } from '@/lib/definitions/gb300-blackwell-ultra'
+import { veraRubinSpec, veraRubinRackSpec } from '@/lib/definitions/vera-rubin-vr200'
 import { validateSpec } from '@/lib/definitions/types'
 import { palette, validatePalette } from '@/lib/materials/palette'
 
@@ -47,16 +47,21 @@ describe('GPUSpec validation', ()=>{
     expect(blackwellSpec.dieTileRows).toBe(12)
     expect(blackwellSpec.dieTileColumns*blackwellSpec.dieTileRows).toBe(192)
   })
-  it('rubin r100 forward 288GB 18x14 tiles dual-die', ()=>{
-    const errs = validateSpec(rubinSpec)
+  it('GB300 uses official 288GB HBM3E and NVL72 totals', ()=>{
+    const errs = validateSpec(gb300Spec)
     expect(errs).toEqual([])
-    expect(rubinSpec.hbm.totalGB).toBe(288)
-    expect(rubinSpec.dieTileColumns * rubinSpec.dieTileRows).toBe(252)
+    expect(gb300Spec.hbm.totalGB).toBe(288)
+    expect(gb300Spec.tdpW).toBeUndefined()
+    expect(gb300RackSpec.totalGPUs).toBe(72)
+    expect(gb300RackSpec.memoryBW_TBs).toBe(576)
   })
-  it('rubin ultra nvl576 stub 576GB', ()=>{
-    const errs = validateSpec(rubinUltraSpec)
+  it('VR200 alias maps to official preliminary Vera Rubin data', ()=>{
+    const errs = validateSpec(veraRubinSpec)
     expect(errs).toEqual([])
-    expect(rubinUltraSpec.hbm.totalGB).toBe(576)
+    expect(veraRubinSpec.hbm.totalGB).toBe(288)
+    expect(veraRubinSpec.smCount).toBe(224)
+    expect(veraRubinSpec.tdpW).toBeUndefined()
+    expect(veraRubinRackSpec.nvlinkDomain_TBs).toBe(260)
   })
 })
 

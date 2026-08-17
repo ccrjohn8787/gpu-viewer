@@ -32,7 +32,8 @@ export function ComponentIndex(){
     // allow if current specId in onlyFor or current specId contains substring
     if(only.includes(specId)) return true
     if(specId.includes('gb200') && only.includes('blackwell-gb200')) return true
-    if(specId.includes('rubin') && only.some((o:string)=>o.includes('rubin'))) return true
+    if(specId.includes('gb300') && only.includes('gb300-blackwell-ultra')) return true
+    if(specId.includes('rubin') && only.includes('vera-rubin-vr200')) return true
     return false
   })
 
